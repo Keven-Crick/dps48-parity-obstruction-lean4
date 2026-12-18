@@ -1,5 +1,7 @@
 # A parity obstruction for paired 4 × 4 matrix multiplication
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25389447.svg)](https://doi.org/10.5281/zenodo.25389447) · **Zenodo (PDF + archive):** [10.5281/zenodo.25389447](https://zenodo.org/records/25389447) (Concept DOI: [10.5281/zenodo.25389446](https://doi.org/10.5281/zenodo.25389446)) · **Writeup:** [kevencrick.com/p/dps48-parity-obstruction-lean4/](https://kevencrick.com/p/dps48-parity-obstruction-lean4/)
+
 Keven Crick (ORCID 0009-0005-1705-5205) · 18 December 2026 · Apache-2.0
 
 This record gives a SAT-free, human-checkable companion obstruction for the DPS48 branch of target A3, which asks for a rank-48 decomposition of the 4 × 4 matrix multiplication tensor over ℤ. The formal part is a pure-core Lean 4.37.0 development. It uses `Init` only: no Mathlib, no `sorry`, no `native_decide` and no added axioms.
