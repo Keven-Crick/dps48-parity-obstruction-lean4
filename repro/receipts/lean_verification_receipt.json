@@ -1,0 +1,80 @@
+{
+  "schema": "dps48.lean_verification_receipt.v1",
+  "verdict": "PASS",
+  "exit_code": 0,
+  "lean_version": "4.37.0",
+  "lean_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbidden_tokens_in_code": [],
+  "nonstandard_axioms": [],
+  "modules": [
+    {
+      "path": "DPS48Obstruction/Solution.lean",
+      "sha256": "18b6a0b9f287dca67d8eadca660875300f2495da0c7b8870c13d10e769281543",
+      "audited_theorems": 27,
+      "x86_64_s": 8.2,
+      "aarch64_s": 2.9,
+      "flags": ["-j", "1", "-M", "8192"],
+      "verdict": "PASS"
+    },
+    {
+      "path": "DPS48Obstruction/Challenge.lean",
+      "sha256": "22b7a53141c7478f0740d00b57104e7856c57caf9ac1d21a83775f05c4e0cff9",
+      "audited_theorems": 27,
+      "x86_64_s": 7.9,
+      "aarch64_s": 3.0,
+      "flags": ["-j", "1", "-M", "8192"],
+      "verdict": "PASS"
+    },
+    {
+      "path": "RankAudit/Point.lean",
+      "sha256": "5116fa8205de44a7f8fd7dd4c11fb5cc1a274c5213a418a61706a1576ab13384",
+      "audited_theorems": 2,
+      "x86_64_s": 1.2,
+      "aarch64_s": 0.5,
+      "flags": ["-j", "1", "-M", "8192"],
+      "verdict": "PASS"
+    },
+    {
+      "path": "RankAudit/Basis.lean",
+      "sha256": "32eedf295212bd39c09cfd941fa73438dd113b346ecea50549e492d9a0074f4c",
+      "audited_theorems": 3,
+      "x86_64_s": 2.6,
+      "aarch64_s": 1.1,
+      "flags": ["-j", "1", "-M", "8192"],
+      "verdict": "PASS"
+    },
+    {
+      "path": "RankAudit/Rank.lean",
+      "sha256": "3446479d0b736b89415d30a68e23989af00c414779f88f6d71cf17fa3dd0b23c",
+      "audited_theorems": 1,
+      "x86_64_s": 181.4,
+      "aarch64_s": 79.5,
+      "flags": ["-j", "1", "-M", "8192", "-s65536"],
+      "verdict": "PASS"
+    }
+  ],
+  "comparator_check": {
+    "comparator_json_sha256": "b5521eaa0610e58f7549fdcf20ce6932a849b06286f02682623b85a6cb64ccf8",
+    "accepted_theorems": 27,
+    "kernels": ["default", "nanoda"],
+    "verdict": "PASS"
+  },
+  "anti_vacuity_audit": {
+    "target_module": "DPS48Obstruction/Solution.lean",
+    "declarations_audited": 99,
+    "windows_completed": 11,
+    "total_mutants": 372,
+    "killed": 335,
+    "survived": 35,
+    "syntax_invalid": 2,
+    "vacuity_probes_total": 64,
+    "vacuity_probes_triggered": 0,
+    "untriaged_falsifying_alarms": 0,
+    "untriaged_hyp_weakening": 0
+  }
+}

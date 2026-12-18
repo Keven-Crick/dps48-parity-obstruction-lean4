@@ -1,0 +1,9 @@
+A parity obstruction for paired 4 x 4 matrix multiplication
+Copyright 2026 Keven Crick. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This archive contains the normalized coordinates of the DPS48 point
+(RankAudit/data/DPS_twice.json and the literals derived from it in RankAudit/*.lean).
+They are derived from data of the Cloudroom Math campaign,
+Copyright 2026 Cloudroom Math Campaign contributors, licensed under the Apache License,
+Version 2.0. The coordinates were transformed for this archive: change of frame,
+rescaling and doubling of every factor.

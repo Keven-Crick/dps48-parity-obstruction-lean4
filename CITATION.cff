@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "A SAT-Free Parity Obstruction for Paired Rank-48 Decompositions of 4×4 Matrix Multiplication on the DPS48 Branch, with a Pure-Core Lean 4 Formalization"
+type: software
+authors:
+  - family-names: "Crick"
+    given-names: "Keven"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+version: "1.0.0"
+license: Apache-2.0
+keywords:
+  - "matrix multiplication"
+  - "tensor rank"
+  - "DPS48"
+  - "2-adic obstruction"
+  - "Brent equations"
+  - "Lean 4"
+  - "formal verification"

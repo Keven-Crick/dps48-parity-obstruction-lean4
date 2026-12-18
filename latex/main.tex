@@ -1,0 +1,173 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.85in,top=0.85in,bottom=0.88in,headheight=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyAccent,
+  citecolor=TealAccent,
+  urlcolor=NavyAccent,
+  pdftitle={A SAT-Free Parity Obstruction for Paired Rank-48 Decompositions of 4x4 Matrix Multiplication on the DPS48 Branch, with a Pure-Core Lean 4 Formalization},
+  pdfauthor={Keven Crick},
+  pdfsubject={Matrix Multiplication, Tensor Rank, DPS48, 2-adic Obstruction, Brent Equations, Lean 4}
+]{hyperref}
+\emergencystretch=2.4em
+
+% Cohesive colorblind-safe palette
+\definecolor{NavyAccent}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{TintBlue}{HTML}{F0F5FA}
+\definecolor{RowShade}{HTML}{F8FAFC}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateText}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{4.5pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+% Captions
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=5pt}
+
+% Header & footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{SAT-Free Parity Obstruction for Paired Rank-48 $4\times 4$ Matrix Multiplication}}
+\fancyhead[R]{\footnotesize\color{SlateText}v1.0.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Callout box
+\newtcolorbox{scopebox}[1]{
+  colback=TintBlue,
+  colframe=NavyAccent!70,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  boxrule=0.6pt,arc=2pt
+}
+
+\begin{document}
+
+% Title block
+\thispagestyle{plain}
+\begin{center}
+  {\Large\bfseries\color{NavyAccent} A SAT-Free Parity Obstruction for Paired Rank-$48$ Decompositions\\[3pt]
+  of $4\times 4$ Matrix Multiplication on the DPS48 Branch,\\[3pt]
+  with a Pure-Core Lean~4 Formalization}\\[10pt]
+  {\large\bfseries Keven Crick}\\[3pt]
+  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[4pt]
+  {\footnotesize Version \texttt{1.0.0} \quad $\cdot$ \quad December 18, 2026 \quad $\cdot$ \quad License: Apache-2.0 \quad $\cdot$ \quad Pure \texttt{Lean~4.37.0} (\texttt{Init} only)}
+\end{center}
+\vspace{4pt}
+
+\begin{abstract}
+\noindent
+Let $T$ denote the $4 \times 4 \times 4$ matrix multiplication tensor. This paper presents a SAT-free, human-checkable companion obstruction for the \texttt{DPS48} branch of the integer rank-$48$ problem for $T$. Over any commutative ring $R$ admitting a unital ring homomorphism $\rho : R \to \mathbb{F}_2$ (in particular $R = \mathbb{Z}$), $T$ is not a sum of $24$ $R$-tensors whose reductions modulo $\rho$ are pairs $P + gP$, where $g$ is simultaneous conjugation in all three slots by the off-diagonal involution $H \in \mathrm{GL}_4(\mathbb{F}_2)$. The proof reduces to a five-line trilinear functional $\Lambda(A \otimes B \otimes C) = (\ell^\top A r)(\ell^\top B r)(\ell^\top C r)$ with $\ell = (1,1,0,0)^\top$ and $r = (1,0,1,0)^\top$, satisfying $\Lambda(P + gP) = 0$ and $\Lambda(T) = (\ell^\top r)^3 = 1$. For the normalized six-parameter \texttt{DPS48} frame, all $32$ outer products cancel automatically modulo $2$, so only a named pairing hypothesis on the $16$ core products is needed. The binary parity argument, frame algebra, and outer cancellation ($27$ theorems in \nolinkurl{DPS48Obstruction/Solution.lean}) are formalized end-to-end in pure-core \texttt{Lean~4.37.0} (\texttt{Init} only, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}) and independently verified identically on both \texttt{x86\_64} and \texttt{aarch64} using strictly standard axioms $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, alongside kernel checks of packed finite witnesses and an $\mathbb{F}_3$ elimination certificate at the \texttt{DPS48} point (\nolinkurl{RankAudit/}). Both the geometric passage from irreducible components through \texttt{DPS48} to the core-pairing hypothesis and the rank interpretation of certificate acceptance remain explicitly outside Lean as written mathematical arguments. This work is a companion to, not a replacement for, Chen's SAT result \texttt{SAT-0030}; no lower bound of $49$ over $\mathbb{Z}$ is claimed.
+\end{abstract}
+
+\section{Introduction, Scope, and Relation to Prior Work}
+\label{sec:intro}
+
+Whether the $4 \times 4 \times 4$ matrix multiplication tensor $T_{(a,b),(c,d),(e,f)} = [b = c][d = e][f = a]$ admits a rank-$48$ decomposition over $\mathbb{Z}$ remains open. Three recent deposits establish key landmarks around the rational \texttt{DPS48} orbit: Soares de Souza~\cite{soares2026} proved smoothness and local dimension $151$ at the \texttt{DPS48} point $p$ (Jacobian rank $2{,}153$); Chen~\cite{chen2026} proved via a SAT/DRAT refutation (\texttt{SAT-0030}) that no rank-$48$ scheme over $\mathbb{Z}$ or $\mathbb{Z}_{(2)}$ contains the fixed $32$ integral terms of the \texttt{DPS} scheme while constructing division-free rank-$48$ schemes over $\mathbb{Z}[\omega]$ and $\mathbb{Z}[\phi]$ (residue field $\mathbb{F}_4$); and Li~\cite{li2026hushan} published rational representatives of the orbit together with Lean~$4$ subspace obstructions for fixed residuals.
+
+\begin{scopebox}{Companion Scope and Strict Kernel vs.\ Prose Boundary}
+\small
+\textbf{Companion to \texttt{SAT-0030} (Not a Logical Replacement):} Chen's \texttt{SAT-0030}~\cite{chen2026} fixes the $32$ outer terms and permits arbitrary $16$-term completions; our obstruction lets the $32$ outer terms vary freely across the six-parameter \texttt{DPS48} frame family while requiring the named core-pairing hypothesis \texttt{IsPair}. Neither implies the other. No lower bound of $49$ over $\mathbb{Z}$ is claimed. \textbf{Unformalized Prose Steps:} (i)~The geometric passage from a $\mathbb{Q}_2$-point with integral summands on an irreducible component through $p$ to the named hypothesis (\texttt{IsPair}, \texttt{Frame}, \texttt{Reciprocals}); and (ii)~the interpretation that $\mathbb{F}_3$ certificate acceptance determines matrix ranks, that $\mathrm{rk}_{\mathbb{Q}} \ge \mathrm{rk}_{\mathbb{F}_3}$, and that $\dim L_p = 256$.
+\end{scopebox}
+
+\section{The Five-Line \texorpdfstring{$\mathbb{F}_2$}{F2} Parity Obstruction and Frame Cancellation}
+\label{sec:math}
+
+Index each slot of $T$ by ordered pairs $(a, b) \in \{0, 1, 2, 3\}^2$. Over $\mathbb{F}_2$, let $H \in \mathrm{GL}_4(\mathbb{F}_2)$ be the off-diagonal matrix with $0$ on the diagonal and $1$ elsewhere, let $g(A \otimes B \otimes C) = (H A H) \otimes (H B H) \otimes (H C H)$, and set $\ell = (1, 1, 0, 0)^\top$ and $r = (1, 0, 1, 0)^\top$.
+
+\begin{theorem}[Paired-Tensor Parity Obstruction, \textup{\texttt{DPS48.noPaired48}/\texttt{noLift}/\texttt{noInteger}}]
+\label{thm:A}
+Let $R$ be any commutative ring with a unital ring homomorphism $\rho : R \to \mathbb{F}_2$. Then $T$, lifted to $R$ with coefficients $0$ and $1$, is not a sum of $R$-tensors whose reductions under $\rho$ are pairs $P + gP$ with $P$ pure (in particular, not a sum of $24$ such pairs over $\mathbb{Z}$).
+\end{theorem}
+\begin{proof}
+Over $\mathbb{F}_2$, direct calculation gives $H^2 = I$, $H^\top = H$, $H \ell = \ell$, $H r = r$, and $\ell^\top r = 1$. Defining $\varphi(A) = \ell^\top A r$ and extending linearly via $\Lambda(A \otimes B \otimes C) = \varphi(A)\varphi(B)\varphi(C)$, we have $\varphi(H A H) = (H \ell)^\top A (H r) = \varphi(A)$ and hence $\Lambda(g P) = \Lambda(P)$. Therefore $\Lambda(P + g P) = 0$ in $\mathbb{F}_2$, so any sum of pairs has $\Lambda = 0$. Conversely,
+\begin{equation*}
+  \Lambda(T) \;=\; \sum_{a,b,d} \ell_a r_b \, \ell_b r_d \, \ell_d r_a \;=\; (\ell^\top r)^3 \;=\; 1 \;\ne\; 0.
+\end{equation*}
+Because $\rho$ commutes with sums and products, no such decomposition exists over $R$. Note that the proof holds for \emph{any} number of pairs (not only $24$) and requires residue field $\mathbb{F}_2$; Chen's schemes over $\mathbb{Z}[\omega]$ and $\mathbb{Z}[\phi]$ have residue field $\mathbb{F}_4$ at $2$ and are consistent with Theorem~\ref{thm:A}.
+\end{proof}
+
+\begin{theorem}[Six-Parameter DPS48 Outer Cancellation, \textup{\texttt{DPS48.outerZero}/\texttt{noPairedCore}}]
+\label{thm:B}
+For the normalized six-parameter \texttt{DPS48} frame with $K(a, b)$ having rows $(0,1,1,1)$, $(-1,0,a,b)$, $(-1,-a,0,1)$, $(-1,-b,-1,0)$ and $H_m = K \cdot \mathrm{diag}(-ab, 1, -b, a)$ (satisfying $\det K = \Delta^2$ and $H_m^2 = ab\Delta I$ where $\Delta = 1 - b + a$), assume $a, b, \Delta$ and the outer incidences are units over $R$ with unital map $\rho : R \to \mathbb{F}_2$. Then the $32$ normalized outer products pair off via label complement modulo $\rho$ and satisfy $\Lambda(\sum \text{outer}) = 0$. Consequently, the sum of those $32$ outer products plus any $R$-tensors whose reductions are pairs $P + gP$ cannot equal $T$.
+\end{theorem}
+
+\section{Formalization Scope and Finite Witnesses at the \texorpdfstring{\texttt{DPS48}}{DPS48} Point}
+\label{sec:scope}
+
+Five pure-core \texttt{Lean~4.37.0}~\cite{moura2021lean4} modules (\texttt{Init} only, zero \texttt{Mathlib}) ship in this archive (Table~\ref{tab:scope}):
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \nolinkurl{DPS48Obstruction/Solution.lean} (\texttt{18b6a0b9\ldots}, $27$ theorems, plus mirror \nolinkurl{Challenge.lean} \texttt{22b7a531\ldots}): formalizes Theorem~\ref{thm:A} (\texttt{noPaired48}, \texttt{noLift}, \texttt{noInteger}), the frame algebra (\texttt{detK}, \texttt{inverseK}, \texttt{squareH}, \texttt{entry\_unit}, \texttt{tree\_units}, \texttt{frameReduction}, \texttt{descendFrame}), and Theorem~\ref{thm:B} (\texttt{outerTable}, \texttt{redOuter}, \texttt{outerZero}, \texttt{noPairedCore}).
+  \item \nolinkurl{RankAudit/Point.lean} (\texttt{5116fa82\ldots}) and \nolinkurl{RankAudit/Basis.lean} (\texttt{32eedf29\ldots}): kernel-check the packed-integer identity encoding $\sum (\text{twice factors}) = 8T$ at the \texttt{DPS48} point $p$ (\nolinkurl{RankAudit/data/DPS_twice.json}, derived from Cloudroom Math data) and the signs, projections, dual basis, and core spans of the $256$ invariant directions $L_p$.
+  \item \nolinkurl{RankAudit/Rank.lean} (\texttt{3446479d\ldots}, elaborated with \texttt{-s65536}): kernel-checks \emph{acceptance} of an explicit $\mathbb{F}_3$ elimination certificate with $2{,}153$ pivots in the $2{,}304$ columns of $J = dF_p$ and $2{,}237$ pivots in the $2{,}560$ columns of $[J \mid L_p]$, plus the integer arithmetic $2{,}237 - 256 = 1{,}981$, $2{,}304 - 323 = 1{,}981$, and $2{,}304 - 2{,}153 = 151$ (matching Soares de Souza's local dimension $151$~\cite{soares2026} and the $323$-dimensional comparison family $45 + 6 + 8(22) + 96 = 323$).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Strict separation of Lean kernel-verified claims vs.\ prose mathematical interpretation across the five pure-core \texttt{Lean~4.37.0} modules (dual-ISA timings under \texttt{-j 1 -M 8192}; \texttt{Rank.lean} adds \texttt{-s65536}).}
+\label{tab:scope}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{@{}lrr>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Module} & \textbf{x86\_64} & \textbf{aarch64} & \textbf{Kernel-Checked in Pure \texttt{Init}} & \textbf{Prose / Interpretation (Outside Lean)} \\
+\midrule
+\texttt{Solution.lean} & 8.2\,s & 2.9\,s & $27$ thms: Thm.~\ref{thm:A}, frame algebra, outer cancellation, Thm.~\ref{thm:B} & Geometric passage from components through $p$ to \texttt{IsPair}/\texttt{Frame}/\texttt{Reciprocals} \\
+\rowcolor{RowShade}
+\texttt{Challenge.lean} & 7.9\,s & 3.0\,s & Identical $27$ theorem statements (Lake comparator target) & Same as \texttt{Solution.lean} \\
+\texttt{Point.lean} & 1.2\,s & 0.5\,s & \texttt{digitBound}, \texttt{scaledPoint} (packed $\Sigma = 8T$ identity) & No-carry unpacking to $4{,}096$ coordinate equations \\
+\rowcolor{RowShade}
+\texttt{Basis.lean} & 2.6\,s & 1.1\,s & \texttt{dualBasis}, \texttt{projected2}, \texttt{spans2\_12} & $\dim L_p = 256$ interpretation \\
+\texttt{Rank.lean} & 181.4\,s & 79.5\,s & \texttt{rankWitness}: $\mathbb{F}_3$ cert.\ acceptance ($2{,}153$ / $2{,}237$) \& $1{,}981$/$151$ arithmetic & Acceptance $\Rightarrow$ matrix rank; $\mathrm{rk}_{\mathbb{Q}} \ge \mathrm{rk}_{\mathbb{F}_3}$; $\mathrm{rk}(J \bmod L_p) \ge 1{,}981$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Dual-ISA Verification, Anti-Vacuity Audit, and Reproducibility}
+\label{sec:verify}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Dual-ISA Kernel \& Comparator Confirmation:} All five modules elaborate with exit \texttt{0}, $0$ errors, $0$ warnings, $0$ \texttt{sorry}, and $0$ \texttt{native\_decide}, producing theorem-by-theorem identical axiom sets inside $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ on both \texttt{x86\_64} and \texttt{aarch64} (Table~\ref{tab:scope}). Building from a clean Lake source tree, \texttt{lake comparator} (\texttt{comparator.json}) accepted all $27/27$ theorem names under both the default Lean kernel and the external \texttt{nanoda} kernel. Independent cross-checks confirm exact agreement between the $32$ frame outer products at $(1,1),(1,1),(-1,-1)$ and products $0\dots 31$ of \texttt{DPS\_twice.json}, exact row-major coordinate agreement on all $4{,}096$ tensor entries, and concrete instantiation of \texttt{noPairedCore} at $p$.
+  \item \textbf{Full-Module Specification Mutation Audit (\texttt{VERIFICATION.md}):} All $99$ declarations of \texttt{Solution.lean} underwent deterministic specification mutation across $11$ windows: $372$ mutants ($335$ killed, $35$ survived, $2$ syntactically invalid) and $64/64$ direct vacuity probes clear ($0$ triggered), with $0$ untriaged falsifying-alarm or hypothesis-weakening survivors. Every survivor is itemized in \texttt{VERIFICATION.md}: $12$ planted duplicate-hypothesis controls, $3$ heartbeat-limit edits, $5$ \texttt{minor}/\texttt{det4} perturbations leaving $\det_4(K(a,b))$ unchanged, $1$ \texttt{supported} sanity-table predicate, $1$ factor-frame-index robustness finding (binary reductions are parameter-free; delivered \texttt{factor} independently verified against products $0\dots 31$), $10$ unused-length-hypothesis perturbations on \texttt{noPaired48}/\texttt{noPairedCore} (confirming Theorem~\ref{thm:A} holds for any number of pairs), and $3$ conjunct-drop/helper strengthenings.
+  \item \textbf{Fail-Closed Replay:} Running \texttt{python3 -IB repro/verify\_all.py} verifies exact SHA-256 digests of all five Lean modules and \texttt{comparator.json}, static token hygiene, and $3/3$ mandatory failing negative controls; passing \texttt{-{}-lean} (and \texttt{-{}-all}) re-elaborates live.
+\end{itemize}
+
+\section{Conclusion}
+We have presented and pure-core Lean~\texttt{4.37.0} verified a five-line SAT-free $\mathbb{F}_2$ parity obstruction and six-parameter outer-product cancellation for paired rank-$48$ decompositions on the \texttt{DPS48} branch, serving as a human-checkable companion to Chen's \texttt{SAT-0030}~\cite{chen2026} with every formalized vs.\ prose boundary explicitly disclosed.
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

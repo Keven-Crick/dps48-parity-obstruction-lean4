@@ -1,0 +1,24 @@
+{
+  "title": "A SAT-Free Parity Obstruction for Paired Rank-48 Decompositions of 4×4 Matrix Multiplication on the DPS48 Branch, with a Pure-Core Lean 4 Formalization",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Version 1.0.0. A SAT-free, human-checkable companion obstruction for the DPS48 branch of target A3 (a rank-48 decomposition of the 4×4 matrix multiplication tensor T over the integers). Over any commutative ring with a unital ring map to the two-element field, T is not a sum of 24 tensors whose reductions are pairs P + gP, where g is conjugation by the off-diagonal involution H in all three slots; the proof uses the functional Λ(A⊗B⊗C) = (ℓᵀAr)(ℓᵀBr)(ℓᵀCr) with ℓ = (1,1,0,0), r = (1,0,1,0). For the normalized six-parameter DPS48 frame the 32 outer products cancel automatically, so only the 16 core products need to pair. These statements, the frame algebra and the outer cancellation are proved in pure-core Lean 4.37.0 (Init only, no Mathlib); all 27 audited theorems depend only on propext, Classical.choice and Quot.sound, with identical results under the official Lean 4.37.0 binaries on x86_64 and aarch64 and acceptance by lake comparator. The core pairing is a named hypothesis: the passage from irreducible components through the DPS48 point to that hypothesis is a written argument and is not formalized. Separate kernel checks at the DPS48 point verify a packed form of its 4,096 equations and accept an explicit elimination certificate over the three-element field with 2,153 Jacobian pivots and 2,237 augmented pivots; that acceptance determines these ranks, that ranks over the rationals are at least those modulo 3, and that the invariant space has dimension 256 are mathematical interpretation, not formalized. The work is a companion to, not a replacement for, Z. Chen's SAT result SAT-0030 (doi:10.5281/zenodo.24404332), which fixes the 32 integral DPS terms and allows arbitrary completions. It uses the DPS48 point of E. Soares de Souza (doi:10.5281/zenodo.25175221) and cites Z. Li (Hushan Tech, doi:10.5281/zenodo.25334083). The statement-bearing declarations of the solution module were also subjected to a specification-mutation test: of 372 mutants across its 99 declarations, 335 were killed, 2 were syntactically invalid, and none of 64 vacuity probes triggered. Each of the 35 survivors was reviewed and is an equivalent mutant, a mutation invisible at the matrices actually used, or a consequence of the length hypotheses of noPaired48 and noPairedCore, which the proofs do not use: the obstruction holds for any number of pairs. No lower bound of 49 over the integers is claimed.",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "matrix multiplication",
+    "tensor rank",
+    "DPS48",
+    "2-adic obstruction",
+    "Brent equations",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open"
+}

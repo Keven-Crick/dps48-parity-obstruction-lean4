@@ -1,0 +1,30 @@
+\begin{thebibliography}{1}
+
+\bibitem{chen2026}
+Zhiyang Chen.
+\newblock Low-rank schemes for $4\times 4$ matrix multiplication: Accuracy
+  records, rank-$48$ schemes without $1/2$, and verified negative results.
+\newblock Zenodo, \url{https://doi.org/10.5281/zenodo.24404332}, November 2026.
+
+\bibitem{moura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean~4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, Lecture Notes in Computer
+  Science, pages 625--635. Springer, 2021.
+
+\bibitem{li2026hushan}
+Ziping Li.
+\newblock Breaking the $\gamma_{\max} = 128$ stability barrier, factored linear
+  complexity, and {Lean~4} subspace obstructions for $\langle 4,4,4
+  \rangle{:}48$ matrix multiplication.
+\newblock Zenodo v1.0.0, \url{https://doi.org/10.5281/zenodo.25334083},
+  December 2026.
+
+\bibitem{soares2026}
+Edson Soares~de Souza.
+\newblock Exact local dimensions of the {Brent} varieties $v(4,4,4 \mid 47)$
+  and $v(4,4,4 \mid 48)$ at binary decompositions and the {DPS48} point.
+\newblock Zenodo v1.4.0, \url{https://doi.org/10.5281/zenodo.25175221},
+  December 2026.
+
+\end{thebibliography}

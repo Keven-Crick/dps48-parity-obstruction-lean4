@@ -1,0 +1,38 @@
+{
+  "challenge_module": "DPS48Obstruction.Challenge",
+  "solution_module": "DPS48Obstruction.Solution",
+  "theorem_names": [
+    "DPS48.fixedVectors",
+    "DPS48.phi_formula",
+    "DPS48.brent",
+    "DPS48.invariant",
+    "DPS48.linearity",
+    "DPS48.trilinear",
+    "DPS48.pair_zero",
+    "DPS48.paired_zero",
+    "DPS48.target_one",
+    "DPS48.noPaired48",
+    "DPS48.red_total",
+    "DPS48.noLift",
+    "DPS48.noInteger",
+    "DPS48.detK",
+    "DPS48.inverseK",
+    "DPS48.squareH",
+    "DPS48.entry_unit",
+    "DPS48.tree_units",
+    "DPS48.frameReduction",
+    "DPS48.outerTable",
+    "DPS48.targetCube",
+    "DPS48.descendFrame",
+    "DPS48.binaryAction",
+    "DPS48.bitPair",
+    "DPS48.redOuter",
+    "DPS48.outerZero",
+    "DPS48.noPairedCore"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

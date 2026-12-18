@@ -1,0 +1,7 @@
+name = "DPS48Obstruction"
+version = "0.1.0"
+defaultTargets = ["DPS48Obstruction"]
+
+[[lean_lib]]
+name = "DPS48Obstruction"
+roots = ["DPS48Obstruction.Challenge", "DPS48Obstruction.Solution"]
