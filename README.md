@@ -61,10 +61,18 @@ for f in Point Basis Rank; do lean -s65536 -j1 RankAudit/$f.lean; done
 
 The Rank check needs a 64 MiB thread stack (`-s65536`). It takes a few minutes and about 2.5 GiB of resident memory. See `VERIFICATION.md` for the recorded checks.
 
+## Related work and attribution
+
+The rational rank-48 decomposition studied here is due to Dumas, Pernet and Sedoglavic, who obtained it from the complex AlphaEvolve scheme (Novikov et al., arXiv:2506.13131) by an isotropy (arXiv:2506.13242, 2025; see also arXiv:2609.12027v2), and later gave a more accurate representative in the same isotropy orbit (arXiv:2603.18699, 2026). "DPS48" in this paper denotes that orbit; our coordinates are the ordered rational point of Soares de Souza (doi:10.5281/zenodo.25175221), with normalized coefficients from the Cloudroom Math campaign. The 16 core / 32 outer split used in Theorem 2 is the 16 [2,2,2] / 32 [1,1,1] orbit decomposition under the stabilizer identified in arXiv:2506.13242. "Target A3" is the label of Chen (doi:10.5281/zenodo.24404332). The Jacobian rank 2,153 and local dimension 151 at this orbit were previously computed by Hashimoto (doi:10.5281/zenodo.24969498, 8 December 2026) and Soares de Souza; our `RankAudit` is an independent kernel-checked reproduction over F₃ that is consistent with those values. Mod-2 dual-functional obstructions to lifting other ⟨4,4,4⟩ schemes appear in Stapleton (doi:10.5281/zenodo.24706865, latest version doi:10.5281/zenodo.24729880) and Hashimoto (mod-4 Farkas duals).
+
 ## References
 
 - Zhiyang Chen, *Low-Rank Schemes for 4x4 Matrix Multiplication: Accuracy Records, Rank-48 Schemes Without 1/2, and Verified Negative Results*, 20 November 2026. https://doi.org/10.5281/zenodo.24404332
 - Edson Soares de Souza, *Exact Local Dimensions of the Brent Varieties V(4,4,4 | 47) and V(4,4,4 | 48) at Binary Decompositions and the DPS48 Point*, v1.4.0, 14 December 2026. https://doi.org/10.5281/zenodo.25175221
+- Jean-Guillaume Dumas, Clément Pernet and Alexandre Sedoglavic, *A non-commutative algorithm for multiplying 4x4 matrices using 48 non-complex multiplications*, arXiv:2506.13242 (2025); *A more accurate rational non-commutative algorithm for multiplying 4x4 matrices using 48 multiplications*, arXiv:2603.18699 (2026).
+- Alexander Novikov et al., *AlphaEvolve: A coding agent for scientific and algorithmic discovery*, arXiv:2506.13131 (2025).
+- Katsutoshi Hashimoto, *Non-Isotropic Rational Moduli, Dyadic Sparsity Optimization, and 2-Adic Obstructions in 4 x 4 Fast Matrix Multiplication*, 8 December 2026. https://doi.org/10.5281/zenodo.24969498
+- M. Drake Stapleton, *The 4x4 Matrix Multiplication Flip-Graph & 2-Adic Hensel-Lift Cohomological Obstruction Collider*, 1 December 2026. https://doi.org/10.5281/zenodo.24706865 (latest version https://doi.org/10.5281/zenodo.24729880)
 - Ziping Li (Hushan Tech), *Breaking the gamma_max = 128 Stability Barrier, Factored Linear Complexity, and Lean 4 Subspace Obstructions for <4,4,4>:48 Matrix Multiplication*, v1.0.0, 17 December 2026. https://doi.org/10.5281/zenodo.25334083
 
 The normalized coefficients of the DPS48 point derive from data of the Cloudroom Math campaign (Apache-2.0); see `NOTICE`.

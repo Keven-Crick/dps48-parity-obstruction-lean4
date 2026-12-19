@@ -12,6 +12,24 @@ Leonardo de~Moura and Sebastian Ullrich.
 \newblock In {\em Automated Deduction -- CADE 28}, Lecture Notes in Computer
   Science, pages 625--635. Springer, 2021.
 
+\bibitem{dps2025}
+Jean-Guillaume Dumas, Cl{\'e}ment Pernet, and Alexandre Sedoglavic.
+\newblock A non-commutative algorithm for multiplying $4\times 4$ matrices
+  using $48$ non-complex multiplications.
+\newblock arXiv:2506.13242, 2025.
+
+\bibitem{dps2026}
+Jean-Guillaume Dumas, Cl{\'e}ment Pernet, and Alexandre Sedoglavic.
+\newblock A more accurate rational non-commutative algorithm for multiplying
+  $4\times 4$ matrices using $48$ multiplications.
+\newblock arXiv:2603.18699, 2026.
+
+\bibitem{hashimoto2026rank}
+Katsutoshi Hashimoto.
+\newblock Non-isotropic rational moduli, dyadic sparsity optimization, and
+  $2$-adic obstructions in $4\times 4$ fast matrix multiplication.
+\newblock Zenodo, \url{https://doi.org/10.5281/zenodo.24969498}, December 2026.
+
 \bibitem{li2026hushan}
 Ziping Li.
 \newblock Breaking the $\gamma_{\max} = 128$ stability barrier, factored linear
@@ -20,11 +38,24 @@ Ziping Li.
 \newblock Zenodo v1.0.0, \url{https://doi.org/10.5281/zenodo.25334083},
   December 2026.
 
+\bibitem{alphaevolve2025}
+Alexander Novikov et~al.
+\newblock {AlphaEvolve}: A coding agent for scientific and algorithmic
+  discovery.
+\newblock arXiv:2506.13131, 2025.
+
 \bibitem{soares2026}
 Edson Soares~de Souza.
 \newblock Exact local dimensions of the {Brent} varieties $v(4,4,4 \mid 47)$
   and $v(4,4,4 \mid 48)$ at binary decompositions and the {DPS48} point.
 \newblock Zenodo v1.4.0, \url{https://doi.org/10.5281/zenodo.25175221},
   December 2026.
+
+\bibitem{stapleton2026}
+M.~Drake Stapleton.
+\newblock The $4\times 4$ matrix multiplication flip-graph \& $2$-adic
+  hensel-lift cohomological obstruction collider.
+\newblock Zenodo, \url{https://doi.org/10.5281/zenodo.24706865}; latest version
+  \url{https://doi.org/10.5281/zenodo.24729880}, December 2026.
 
 \end{thebibliography}
